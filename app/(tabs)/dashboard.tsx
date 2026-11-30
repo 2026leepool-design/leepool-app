@@ -841,12 +841,12 @@ export default function DashboardScreen() {
 
         <View className="mb-4 flex-row flex-wrap items-start justify-end gap-2" style={{ position: 'relative', zIndex: 50, elevation: 50 }}>
           <View style={{ position: 'relative', width: 42, zIndex: miningMenuOpen ? 30 : 1, elevation: miningMenuOpen ? 30 : 1 }}>
-          <TouchableOpacity onPress={() => setMiningMenuOpen((v) => { if (!v) { setMempoolMenuOpen(false); setCurrencyMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: miningMenuOpen ? '#00E5FF' : 'rgba(0,229,255,0.3)' }} accessibilityLabel="Mining information">
-            <Ionicons name="hammer-outline" size={18} color="#00E5FF" />
+          <TouchableOpacity onPress={() => setMiningMenuOpen((v) => { if (!v) { setMempoolMenuOpen(false); setCurrencyMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: miningMenuOpen ? '#A78BFA' : 'rgba(167,139,250,0.3)' }} accessibilityLabel="Mining information">
+            <Ionicons name="hammer-outline" size={18} color="#A78BFA" />
           </TouchableOpacity>
           {miningMenuOpen ? (
             <View className="rounded-xl p-2 mt-2" style={{ width: 210, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(0,229,255,0.35)' }}>
-              <Text className="text-white text-xs" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>⛏️ Hashrate: {mempoolFees.hashrate ? `${(mempoolFees.hashrate / 1e18).toFixed(2)} EH/s` : '—'}</Text>
+              <Text className="text-[#A78BFA] text-xs" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>Hashrate: {mempoolFees.hashrate ? `${(mempoolFees.hashrate / 1e18).toFixed(2)} EH/s` : '—'}</Text>
               <Text className="text-white text-xs mt-1" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Dificultad: {mempoolFees.difficulty ? `${(mempoolFees.difficulty / 1e12).toFixed(0)} T` : '—'}</Text>
               <Text className="text-white text-xs mt-1" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Próximo ajuste: {mempoolFees.difficultyChange == null ? '—' : `${mempoolFees.difficultyChange >= 0 ? '+' : ''}${mempoolFees.difficultyChange.toFixed(2)}%`}</Text>
               <Text className="text-white text-xs mt-1" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Bloques restantes: {mempoolFees.remainingBlocks ?? '—'}</Text>
@@ -871,8 +871,8 @@ export default function DashboardScreen() {
             <Ionicons name="pie-chart-outline" size={18} color="#00E5FF" />
           </TouchableOpacity>
           <View style={{ position: 'relative', width: 42, zIndex: currencyMenuOpen ? 30 : 1, elevation: currencyMenuOpen ? 30 : 1 }}>
-          <TouchableOpacity onPress={() => setCurrencyMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setMempoolMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: currencyMenuOpen ? '#00E5FF' : 'rgba(0,229,255,0.25)' }} accessibilityLabel={`Currency: ${displayCurrency}`}>
-            <Ionicons name="cash-outline" size={18} color="#00E5FF" />
+          <TouchableOpacity onPress={() => setCurrencyMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setMempoolMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: currencyMenuOpen ? '#00FF9D' : 'rgba(0,255,157,0.25)' }} accessibilityLabel={`Currency: ${displayCurrency}`}>
+            <Ionicons name="cash-outline" size={18} color="#00FF9D" />
           </TouchableOpacity>
           {currencyMenuOpen ? (
             <View className="flex-row flex-wrap justify-end gap-2 mt-2" style={{ width: 190, marginLeft: -148 }}>
