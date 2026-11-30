@@ -839,7 +839,7 @@ export default function DashboardScreen() {
           })}
         </View>
 
-        <View className="mb-4 flex-row flex-wrap items-start justify-end gap-2">
+        <View className="mb-4 flex-row flex-wrap items-start justify-end gap-2" style={{ position: 'relative', zIndex: 50, elevation: 50 }}>
           <View style={{ position: 'relative', width: 42, zIndex: miningMenuOpen ? 30 : 1, elevation: miningMenuOpen ? 30 : 1 }}>
           <TouchableOpacity onPress={() => setMiningMenuOpen((v) => { if (!v) { setMempoolMenuOpen(false); setCurrencyMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: miningMenuOpen ? '#00E5FF' : 'rgba(0,229,255,0.3)' }} accessibilityLabel="Mining information">
             <Ionicons name="hammer-outline" size={18} color="#00E5FF" />
