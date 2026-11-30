@@ -858,7 +858,7 @@ export default function DashboardScreen() {
             <Ionicons name="pulse-outline" size={18} color="#FFAA00" />
           </TouchableOpacity>
           {mempoolMenuOpen ? (
-            <View className="rounded-xl p-2 mt-2" style={{ width: 175, marginLeft: -133, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.35)' }}>
+            <View className="rounded-xl p-2 mt-2" style={{ width: 175, marginLeft: -33, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.35)' }}>
               <Text className="text-[#FFAA00] text-xs mb-1" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>Altura: B#{mempoolFees.blockHeight ?? '—'}</Text>
               <Text className="text-[#8892B0] text-[10px] mb-1" style={{ fontFamily: 'SpaceGrotesk_600SemiBold' }}>sat/vB</Text>
               <Text className="text-white text-xs" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Rápida: {mempoolFees.fastestFee ?? '—'}</Text>
