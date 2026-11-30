@@ -2,6 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Recursos web propios para que Vercel, Netlify y Cloudflare sirvan las
+   fuentes sin depender de rutas internas de node_modules. */
+@font-face {
+  font-family: 'SpaceGrotesk_300Light';
+  src: url('/fonts/SpaceGrotesk_300Light.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SpaceGrotesk_400Regular';
+  src: url('/fonts/SpaceGrotesk_400Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SpaceGrotesk_500Medium';
+  src: url('/fonts/SpaceGrotesk_500Medium.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SpaceGrotesk_600SemiBold';
+  src: url('/fonts/SpaceGrotesk_600SemiBold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'SpaceGrotesk_700Bold';
+  src: url('/fonts/SpaceGrotesk_700Bold.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ionicons';
+  src: url('/fonts/Ionicons.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MaterialIcons';
+  src: url('/fonts/MaterialIcons.ttf') format('truetype');
+  font-display: swap;
+}
+
 /* Chrome Password Manager / autofill: arama kutusunu email alanı sanıp beyaz katman basmasın */
 #cyber-search-bar:-webkit-autofill,
 #cyber-search-bar:-webkit-autofill:hover,
