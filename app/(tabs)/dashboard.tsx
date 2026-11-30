@@ -867,15 +867,12 @@ export default function DashboardScreen() {
             </View>
           ) : null}
           </View>
-          <TouchableOpacity onPress={() => setProgressCircle((v) => !v)} className="flex-row items-center gap-1 rounded-xl px-3 py-2" style={{ backgroundColor: progressCircle ? 'rgba(0,229,255,0.16)' : '#131B2B', borderWidth: 1, borderColor: progressCircle ? '#00E5FF' : 'rgba(0,229,255,0.25)' }}>
-            <Ionicons name="pie-chart-outline" size={15} color="#00E5FF" />
-            <Text className="text-[#00E5FF] text-xs" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>%</Text>
+          <TouchableOpacity onPress={() => setProgressCircle((v) => !v)} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: progressCircle ? 'rgba(0,229,255,0.16)' : '#131B2B', borderWidth: 1, borderColor: progressCircle ? '#00E5FF' : 'rgba(0,229,255,0.25)' }} accessibilityLabel="Toggle progress chart">
+            <Ionicons name="pie-chart-outline" size={18} color="#00E5FF" />
           </TouchableOpacity>
           <View style={{ position: 'relative', zIndex: currencyMenuOpen ? 30 : 1, elevation: currencyMenuOpen ? 30 : 1 }}>
-          <TouchableOpacity onPress={() => setCurrencyMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setMempoolMenuOpen(false); } return !v; })} className="flex-row items-center gap-2 rounded-xl px-3 py-2" style={{ backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(0,229,255,0.25)' }}>
-            <Ionicons name="cash-outline" size={15} color="#00E5FF" />
-            <Text className="text-[#00E5FF] text-xs" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>{displayCurrency}</Text>
-            <Ionicons name={currencyMenuOpen ? 'chevron-up' : 'chevron-down'} size={13} color="#8892B0" />
+          <TouchableOpacity onPress={() => setCurrencyMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setMempoolMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: currencyMenuOpen ? '#00E5FF' : 'rgba(0,229,255,0.25)' }} accessibilityLabel={`Currency: ${displayCurrency}`}>
+            <Ionicons name="cash-outline" size={18} color="#00E5FF" />
           </TouchableOpacity>
           {currencyMenuOpen ? (
             <View className="flex-row flex-wrap justify-end gap-2" style={{ position: 'absolute', top: 48, right: 0, width: 190 }}>
