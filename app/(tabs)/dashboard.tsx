@@ -839,13 +839,13 @@ export default function DashboardScreen() {
           })}
         </View>
 
-        <View className="mb-4 flex-row items-start justify-end gap-2">
-          <View className="items-start">
-          <TouchableOpacity onPress={() => setMiningMenuOpen((v) => !v)} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: miningMenuOpen ? '#00E5FF' : 'rgba(0,229,255,0.3)' }} accessibilityLabel="Mining information">
+        <View className="mb-4 flex-row flex-wrap items-start justify-end gap-2">
+          <View style={{ position: 'relative', width: 42, zIndex: miningMenuOpen ? 30 : 1, elevation: miningMenuOpen ? 30 : 1 }}>
+          <TouchableOpacity onPress={() => setMiningMenuOpen((v) => { if (!v) { setMempoolMenuOpen(false); setCurrencyMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: miningMenuOpen ? '#00E5FF' : 'rgba(0,229,255,0.3)' }} accessibilityLabel="Mining information">
             <Ionicons name="hammer-outline" size={18} color="#00E5FF" />
           </TouchableOpacity>
           {miningMenuOpen ? (
-            <View className="rounded-xl p-2 mt-2" style={{ width: 210, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(0,229,255,0.35)' }}>
+            <View className="rounded-xl p-2" style={{ position: 'absolute', top: 48, left: 0, width: 210, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(0,229,255,0.35)' }}>
               <Text className="text-white text-xs" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>⛏️ Hashrate: {mempoolFees.hashrate ? `${(mempoolFees.hashrate / 1e18).toFixed(2)} EH/s` : '—'}</Text>
               <Text className="text-white text-xs mt-1" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Dificultad: {mempoolFees.difficulty ? `${(mempoolFees.difficulty / 1e12).toFixed(0)} T` : '—'}</Text>
               <Text className="text-white text-xs mt-1" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Próximo ajuste: {mempoolFees.difficultyChange == null ? '—' : `${mempoolFees.difficultyChange >= 0 ? '+' : ''}${mempoolFees.difficultyChange.toFixed(2)}%`}</Text>
@@ -853,12 +853,12 @@ export default function DashboardScreen() {
             </View>
           ) : null}
           </View>
-          <View className="items-end">
-          <TouchableOpacity onPress={() => setMempoolMenuOpen((v) => !v)} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.3)' }} accessibilityLabel="Block height and fees">
+          <View style={{ position: 'relative', width: 42, zIndex: mempoolMenuOpen ? 30 : 1, elevation: mempoolMenuOpen ? 30 : 1 }}>
+          <TouchableOpacity onPress={() => setMempoolMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setCurrencyMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.3)' }} accessibilityLabel="Block height and fees">
             <Ionicons name="pulse-outline" size={18} color="#FFAA00" />
           </TouchableOpacity>
           {mempoolMenuOpen ? (
-            <View className="rounded-xl p-2 mt-2" style={{ width: 175, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.35)' }}>
+            <View className="rounded-xl p-2" style={{ position: 'absolute', top: 48, right: 0, width: 175, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.35)' }}>
               <Text className="text-[#FFAA00] text-xs mb-1" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>Altura: B#{mempoolFees.blockHeight ?? '—'}</Text>
               <Text className="text-[#8892B0] text-[10px] mb-1" style={{ fontFamily: 'SpaceGrotesk_600SemiBold' }}>sat/vB</Text>
               <Text className="text-white text-xs" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Rápida: {mempoolFees.fastestFee ?? '—'}</Text>
@@ -871,14 +871,14 @@ export default function DashboardScreen() {
             <Ionicons name="pie-chart-outline" size={15} color="#00E5FF" />
             <Text className="text-[#00E5FF] text-xs" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>%</Text>
           </TouchableOpacity>
-          <View className="relative">
-          <TouchableOpacity onPress={() => setCurrencyMenuOpen((v) => !v)} className="flex-row items-center gap-2 rounded-xl px-3 py-2" style={{ backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(0,229,255,0.25)' }}>
+          <View style={{ position: 'relative', zIndex: currencyMenuOpen ? 30 : 1, elevation: currencyMenuOpen ? 30 : 1 }}>
+          <TouchableOpacity onPress={() => setCurrencyMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setMempoolMenuOpen(false); } return !v; })} className="flex-row items-center gap-2 rounded-xl px-3 py-2" style={{ backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(0,229,255,0.25)' }}>
             <Ionicons name="cash-outline" size={15} color="#00E5FF" />
             <Text className="text-[#00E5FF] text-xs" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>{displayCurrency}</Text>
             <Ionicons name={currencyMenuOpen ? 'chevron-up' : 'chevron-down'} size={13} color="#8892B0" />
           </TouchableOpacity>
           {currencyMenuOpen ? (
-            <View className="self-end flex-row flex-wrap justify-end gap-2 mt-2">
+            <View className="flex-row flex-wrap justify-end gap-2" style={{ position: 'absolute', top: 48, right: 0, width: 190 }}>
               {(['USD', 'EUR', 'TRY', 'RUB', 'BTC', 'SATS'] as DisplayCurrency[]).map((currency) => (
                 <TouchableOpacity key={currency} onPress={() => changeCurrency(currency)} className="rounded-lg px-3 py-2" style={{ backgroundColor: displayCurrency === currency ? 'rgba(0,229,255,0.18)' : '#131B2B', borderWidth: 1, borderColor: displayCurrency === currency ? '#00E5FF' : 'rgba(136,146,176,0.2)' }}>
                   <Text className="text-xs" style={{ color: displayCurrency === currency ? '#00E5FF' : '#8892B0', fontFamily: 'SpaceGrotesk_600SemiBold' }}>{currency}</Text>
