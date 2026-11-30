@@ -187,7 +187,7 @@ export default function DashboardScreen() {
       fetch('https://mempool.space/api/blocks/tip/height').then((r) => r.ok ? r.text() : null),
       fetch('https://mempool.space/api/v1/fees/recommended').then((r) => r.ok ? r.json() : null),
       fetch('https://mempool.space/api/v1/mining/hashrate/3d').then((r) => r.ok ? r.json() : null),
-      fetch('https://mempool.space/api/v1/mining/difficulty-adjustment').then((r) => r.ok ? r.json() : null),
+      fetch('https://mempool.space/api/v1/difficulty-adjustment').then((r) => r.ok ? r.json() : null),
       fetch('https://mempool.space/api/blocks/tip/hash').then((r) => r.ok ? r.text() : null),
     ]).then(async ([height, fees, hashrateData, difficultyData, tipHash]) => {
       if (cancelled) return;
