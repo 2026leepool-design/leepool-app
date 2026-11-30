@@ -620,9 +620,6 @@ export default function DashboardScreen() {
             </Text>
           </View>
           <View className="flex-row gap-2 items-center">
-            <TouchableOpacity onPress={() => setLanguageMenuOpen((v) => !v)} className="w-9 h-9 rounded-xl items-center justify-center border" style={{ backgroundColor: '#131B2B', borderColor: languageMenuOpen ? '#00E5FF' : 'rgba(136, 146, 176, 0.2)' }}>
-              <Ionicons name="globe-outline" size={18} color="#00E5FF" />
-            </TouchableOpacity>
             <TouchableOpacity
               onPress={() => { setNotificationCount(0); router.push('/(tabs)/messages'); }}
               className="w-9 h-9 rounded-xl items-center justify-center border"
@@ -640,15 +637,6 @@ export default function DashboardScreen() {
             </TouchableOpacity>
           </View>
         </View>
-        {languageMenuOpen ? (
-          <View className="flex-row justify-end gap-2 mb-3">
-            {LANGUAGES.map((lang) => (
-              <TouchableOpacity key={lang.code} onPress={() => { void i18n.changeLanguage(lang.code); setLanguageMenuOpen(false); }} className="rounded-lg px-3 py-2" style={{ backgroundColor: i18n.language.startsWith(lang.code) ? 'rgba(0,229,255,0.18)' : '#131B2B', borderWidth: 1, borderColor: i18n.language.startsWith(lang.code) ? '#00E5FF' : 'rgba(136,146,176,0.2)' }}>
-                <Text style={{ fontSize: 16 }}>{lang.flag}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        ) : null}
 
         {/* ── Omni-Search Bar ── */}
         <View
@@ -841,7 +829,7 @@ export default function DashboardScreen() {
 
         <View className="mb-4 flex-row flex-wrap items-start justify-end gap-2" style={{ position: 'relative', zIndex: 50, elevation: 50 }}>
           <View style={{ position: 'relative', width: 42, zIndex: miningMenuOpen ? 30 : 1, elevation: miningMenuOpen ? 30 : 1 }}>
-          <TouchableOpacity onPress={() => setMiningMenuOpen((v) => { if (!v) { setMempoolMenuOpen(false); setCurrencyMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: miningMenuOpen ? '#A78BFA' : 'rgba(167,139,250,0.3)' }} accessibilityLabel="Mining information">
+          <TouchableOpacity onPress={() => setMiningMenuOpen((v) => { if (!v) { setMempoolMenuOpen(false); setCurrencyMenuOpen(false); setLanguageMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: miningMenuOpen ? '#A78BFA' : 'rgba(167,139,250,0.3)' }} accessibilityLabel="Mining information">
             <Ionicons name="hammer-outline" size={18} color="#A78BFA" />
           </TouchableOpacity>
           {miningMenuOpen ? (
@@ -854,7 +842,7 @@ export default function DashboardScreen() {
           ) : null}
           </View>
           <View style={{ position: 'relative', width: 42, zIndex: mempoolMenuOpen ? 30 : 1, elevation: mempoolMenuOpen ? 30 : 1 }}>
-          <TouchableOpacity onPress={() => setMempoolMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setCurrencyMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.3)' }} accessibilityLabel="Block height and fees">
+          <TouchableOpacity onPress={() => setMempoolMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setCurrencyMenuOpen(false); setLanguageMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.3)' }} accessibilityLabel="Block height and fees">
             <Ionicons name="pulse-outline" size={18} color="#FFAA00" />
           </TouchableOpacity>
           {mempoolMenuOpen ? (
@@ -871,7 +859,7 @@ export default function DashboardScreen() {
             <Ionicons name="pie-chart-outline" size={18} color="#00E5FF" />
           </TouchableOpacity>
           <View style={{ position: 'relative', width: 42, zIndex: currencyMenuOpen ? 30 : 1, elevation: currencyMenuOpen ? 30 : 1 }}>
-          <TouchableOpacity onPress={() => setCurrencyMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setMempoolMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: currencyMenuOpen ? '#00FF9D' : 'rgba(0,255,157,0.25)' }} accessibilityLabel={`Currency: ${displayCurrency}`}>
+          <TouchableOpacity onPress={() => setCurrencyMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setMempoolMenuOpen(false); setLanguageMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: currencyMenuOpen ? '#00FF9D' : 'rgba(0,255,157,0.25)' }} accessibilityLabel={`Currency: ${displayCurrency}`}>
             <Ionicons name="cash-outline" size={18} color="#00FF9D" />
           </TouchableOpacity>
           {currencyMenuOpen ? (
@@ -879,6 +867,20 @@ export default function DashboardScreen() {
               {(['USD', 'EUR', 'TRY', 'RUB', 'BTC', 'SATS'] as DisplayCurrency[]).map((currency) => (
                 <TouchableOpacity key={currency} onPress={() => changeCurrency(currency)} className="rounded-lg px-3 py-2" style={{ backgroundColor: displayCurrency === currency ? 'rgba(0,229,255,0.18)' : '#131B2B', borderWidth: 1, borderColor: displayCurrency === currency ? '#00E5FF' : 'rgba(136,146,176,0.2)' }}>
                   <Text className="text-xs" style={{ color: displayCurrency === currency ? '#00E5FF' : '#8892B0', fontFamily: 'SpaceGrotesk_600SemiBold' }}>{currency}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          ) : null}
+          </View>
+          <View style={{ position: 'relative', width: 42, zIndex: languageMenuOpen ? 30 : 1, elevation: languageMenuOpen ? 30 : 1 }}>
+          <TouchableOpacity onPress={() => setLanguageMenuOpen((v) => { if (!v) { setMiningMenuOpen(false); setMempoolMenuOpen(false); setCurrencyMenuOpen(false); } return !v; })} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: languageMenuOpen ? '#A67C52' : 'rgba(166,124,82,0.45)' }} accessibilityLabel="Language selector">
+            <Ionicons name="globe-outline" size={18} color="#A67C52" />
+          </TouchableOpacity>
+          {languageMenuOpen ? (
+            <View className="flex-row flex-wrap justify-end gap-2 mt-2" style={{ width: 190, marginLeft: -148 }}>
+              {LANGUAGES.map((lang) => (
+                <TouchableOpacity key={lang.code} onPress={() => { void i18n.changeLanguage(lang.code); setLanguageMenuOpen(false); }} className="rounded-lg px-3 py-2" style={{ backgroundColor: i18n.language.startsWith(lang.code) ? 'rgba(166,124,82,0.2)' : '#131B2B', borderWidth: 1, borderColor: i18n.language.startsWith(lang.code) ? '#A67C52' : 'rgba(166,124,82,0.35)' }}>
+                  <Text className="text-xs" style={{ color: i18n.language.startsWith(lang.code) ? '#C49A6C' : '#8892B0', fontFamily: 'SpaceGrotesk_700Bold' }}>{lang.code.toUpperCase()}</Text>
                 </TouchableOpacity>
               ))}
             </View>
