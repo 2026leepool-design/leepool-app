@@ -14,8 +14,8 @@ export default function TabsLayout() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  const tabBarHeight = Platform.OS === 'ios' ? 80 : 56 + insets.bottom;
-  const tabBarPaddingBottom = Platform.OS === 'ios' ? 24 : insets.bottom + 6;
+  const tabBarHeight = Platform.OS === 'ios' ? 88 : 72 + insets.bottom;
+  const tabBarPaddingBottom = Platform.OS === 'ios' ? 22 : insets.bottom + 8;
 
   /** undefined = henüz okunmadı; null = oturum yok */
   const [sessionUserId, setSessionUserId] = useState<string | null | undefined>(undefined);
@@ -91,7 +91,7 @@ export default function TabsLayout() {
           borderTopWidth: 1,
           height: tabBarHeight,
           paddingBottom: tabBarPaddingBottom,
-          paddingTop: 8,
+          paddingTop: 4,
           elevation: 0,
           shadowOpacity: 0,
         },
@@ -101,6 +101,7 @@ export default function TabsLayout() {
         tabBarLabelStyle: {
           fontFamily: 'SpaceGrotesk_600SemiBold',
           fontSize: 9,
+          lineHeight: 12,
           letterSpacing: 1.2,
           textTransform: 'uppercase',
           color: '#8892B0',

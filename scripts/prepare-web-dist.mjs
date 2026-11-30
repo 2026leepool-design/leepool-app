@@ -59,7 +59,7 @@ async function collectHtml(dir) {
 }
 
 await collectHtml(dist);
-const headTags = '<link rel="manifest" href="/manifest.json" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#0A0F1A" />';
+const headTags = '<link rel="manifest" href="/manifest.json" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#0A0F1A" /><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />';
 for (const htmlPath of htmlFiles) {
   let html = await readFile(htmlPath, 'utf8');
   if (!html.includes('rel="manifest"')) {

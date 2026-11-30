@@ -841,15 +841,11 @@ export default function DashboardScreen() {
 
         <View className="mb-4 flex-row items-start justify-end gap-2">
           <View className="items-start">
-          <TouchableOpacity onPress={() => setMiningMenuOpen((v) => !v)} className="flex-row items-center gap-1 rounded-xl px-3 py-2" style={{ backgroundColor: '#131B2B', borderWidth: 1, borderColor: miningMenuOpen ? '#00E5FF' : 'rgba(0,229,255,0.3)' }} accessibilityLabel="Mining information">
-            <Ionicons name="hammer-outline" size={15} color="#00E5FF" />
-            <Text className="text-[#00E5FF] text-xs" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>
-              {mempoolFees.hashrate ? `${(mempoolFees.hashrate / 1e18).toFixed(0)} EH/s` : '— EH/s'}
-            </Text>
-            <Ionicons name={miningMenuOpen ? 'chevron-up' : 'chevron-down'} size={12} color="#8892B0" />
+          <TouchableOpacity onPress={() => setMiningMenuOpen((v) => !v)} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: miningMenuOpen ? '#00E5FF' : 'rgba(0,229,255,0.3)' }} accessibilityLabel="Mining information">
+            <Ionicons name="hammer-outline" size={18} color="#00E5FF" />
           </TouchableOpacity>
           {miningMenuOpen ? (
-            <View className="rounded-xl p-2 mt-2" style={{ width: 190, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(0,229,255,0.35)' }}>
+            <View className="rounded-xl p-2 mt-2" style={{ width: 210, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(0,229,255,0.35)' }}>
               <Text className="text-white text-xs" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>⛏️ Hashrate: {mempoolFees.hashrate ? `${(mempoolFees.hashrate / 1e18).toFixed(2)} EH/s` : '—'}</Text>
               <Text className="text-white text-xs mt-1" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Dificultad: {mempoolFees.difficulty ? `${(mempoolFees.difficulty / 1e12).toFixed(0)} T` : '—'}</Text>
               <Text className="text-white text-xs mt-1" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Próximo ajuste: {mempoolFees.difficultyChange == null ? '—' : `${mempoolFees.difficultyChange >= 0 ? '+' : ''}${mempoolFees.difficultyChange.toFixed(2)}%`}</Text>
@@ -858,15 +854,12 @@ export default function DashboardScreen() {
           ) : null}
           </View>
           <View className="items-end">
-          <TouchableOpacity onPress={() => setMempoolMenuOpen((v) => !v)} className="flex-row items-center gap-1 rounded-xl px-3 py-2" style={{ backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.3)' }}>
-            <Ionicons name="pulse-outline" size={15} color="#FFAA00" />
-            <Text className="text-[#FFAA00] text-xs" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>
-              {mempoolFees.blockHeight ? `B#${mempoolFees.blockHeight}` : 'B#—'}
-            </Text>
-            <Ionicons name={mempoolMenuOpen ? 'chevron-up' : 'chevron-down'} size={12} color="#8892B0" />
+          <TouchableOpacity onPress={() => setMempoolMenuOpen((v) => !v)} className="rounded-xl items-center justify-center" style={{ width: 42, height: 42, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.3)' }} accessibilityLabel="Block height and fees">
+            <Ionicons name="pulse-outline" size={18} color="#FFAA00" />
           </TouchableOpacity>
           {mempoolMenuOpen ? (
-            <View className="rounded-xl p-2 mt-2" style={{ width: 160, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.35)' }}>
+            <View className="rounded-xl p-2 mt-2" style={{ width: 175, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(255,170,0,0.35)' }}>
+              <Text className="text-[#FFAA00] text-xs mb-1" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>Altura: B#{mempoolFees.blockHeight ?? '—'}</Text>
               <Text className="text-[#8892B0] text-[10px] mb-1" style={{ fontFamily: 'SpaceGrotesk_600SemiBold' }}>sat/vB</Text>
               <Text className="text-white text-xs" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>Rápida: {mempoolFees.fastestFee ?? '—'}</Text>
               <Text className="text-white text-xs" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>30 min: {mempoolFees.halfHourFee ?? '—'}</Text>

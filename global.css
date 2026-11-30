@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body,
+#root {
+  background-color: #0A0F1A;
+}
+
 /* Recursos web propios para que Vercel, Netlify y Cloudflare sirvan las
    fuentes sin depender de rutas internas de node_modules. */
 @font-face {
