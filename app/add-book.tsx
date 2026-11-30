@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { createElement, useState, useCallback, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -14,6 +14,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { CameraView, useCameraPermissions } from 'expo-camera';
+import { BrowserMultiFormatReader } from '@zxing/browser';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -35,7 +36,108 @@ import {
 import { KeyboardWrapper } from '@/components/KeyboardWrapper';
 import { FlatList, Modal } from 'react-native';
 
-const CAMERA_AVAILABLE = Platform.OS === 'ios' || Platform.OS === 'android';
+const CAMERA_AVAILABLE = Platform.OS === 'web' || Platform.OS === 'ios' || Platform.OS === 'android';
+
+function WebBarcodeScanner({
+  onDetected,
+  onCancel,
+  onError,
+  cancelLabel,
+}: {
+  onDetected: (data: string) => void;
+  onCancel: () => void;
+  onError: () => void;
+  cancelLabel: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const scanLinePosition = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const animation = Animated.loop(
+      Animated.sequence([
+        Animated.timing(scanLinePosition, { toValue: 1, duration: 1800, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+        Animated.timing(scanLinePosition, { toValue: 0, duration: 1800, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+      ])
+    );
+    animation.start();
+    return () => {
+      animation.stop();
+      scanLinePosition.setValue(0);
+    };
+  }, [scanLinePosition]);
+
+  useEffect(() => {
+    let active = true;
+    let controls: { stop: () => void } | null = null;
+    const reader = new BrowserMultiFormatReader();
+
+    const start = async () => {
+      if (!videoRef.current) return;
+      try {
+        controls = await reader.decodeFromConstraints(
+          { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } },
+          videoRef.current,
+          (result) => {
+            if (!active || !result) return;
+            active = false;
+            controls?.stop();
+            onDetected(result.getText());
+          }
+        );
+      } catch {
+        if (active) onError();
+      }
+    };
+
+    void start();
+    return () => {
+      active = false;
+      controls?.stop();
+      reader.reset();
+    };
+  }, [onDetected, onError]);
+
+  return (
+    <View className="flex-1 bg-black">
+      {createElement('video', {
+        ref: videoRef,
+        autoPlay: true,
+        playsInline: true,
+        muted: true,
+        style: { width: '100%', height: '100%', objectFit: 'cover' },
+      })}
+      <View
+        pointerEvents="none"
+        className="absolute self-center"
+        style={{ top: '28%', width: '78%', height: 180, borderWidth: 2, borderColor: 'rgba(0,229,255,0.85)', borderRadius: 16 }}>
+        <Animated.View
+          style={{
+            position: 'absolute',
+            left: 8,
+            right: 8,
+            height: 2,
+            backgroundColor: '#00E5FF',
+            transform: [{ translateY: scanLinePosition.interpolate({ inputRange: [0, 1], outputRange: [8, 168] }) }],
+          }} />
+      </View>
+      <Text
+        className="absolute self-center text-white text-xs tracking-widest"
+        style={{ top: '25%', fontFamily: 'SpaceGrotesk_600SemiBold', textShadowColor: '#000', textShadowRadius: 4 }}>
+        CENTRA EL ISBN EN LA FRANJA
+      </Text>
+      <View className="absolute left-0 right-0 bottom-0 p-4" style={{ backgroundColor: 'rgba(0,0,0,0.6)' }}>
+        <TouchableOpacity
+          className="rounded-xl py-3 items-center"
+          style={{ backgroundColor: '#131B2B', borderWidth: 1, borderColor: '#00E5FF' }}
+          onPress={onCancel}>
+          <Text className="text-[#00E5FF] text-sm" style={{ fontFamily: 'SpaceGrotesk_600SemiBold' }}>
+            {cancelLabel}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
 
 export default function AddBookScreen() {
   const { t } = useTranslation();
@@ -423,6 +525,20 @@ export default function AddBookScreen() {
   };
 
   // ─── Camera Scanner (full screen) ───────────────────────────────────────────
+  if (scanning && Platform.OS === 'web') {
+    return (
+      <WebBarcodeScanner
+        onDetected={(data) => void handleBarcodeScanned({ type: 'ean13', data })}
+        onCancel={() => setScanning(false)}
+        onError={() => {
+          setScanning(false);
+          Alert.alert(t('error'), t('cameraPermission'));
+        }}
+        cancelLabel={t('cancel')}
+      />
+    );
+  }
+
   if (scanning && CAMERA_AVAILABLE) {
     return (
       <View className="flex-1 bg-black">
