@@ -167,6 +167,7 @@ export default function DashboardScreen() {
   const [miningMenuOpen, setMiningMenuOpen] = useState(false);
   const [progressCircle, setProgressCircle] = useState(false);
   const [notificationSummary, setNotificationSummary] = useState<ActivityNotificationSummary>({ unreadMessages: 0, receivedOffers: 0, offerUpdates: 0 });
+  const [notificationPanelVisible, setNotificationPanelVisible] = useState(false);
 
   useEffect(() => {
     if (Platform.OS === 'web') return;
@@ -188,17 +189,8 @@ export default function DashboardScreen() {
 
   const notificationCount = notificationSummary.unreadMessages + notificationSummary.receivedOffers + notificationSummary.offerUpdates;
   const showNotificationSummary = useCallback(() => {
-    if (notificationCount === 0) {
-      Alert.alert(t('notifications'), t('noNewNotifications'));
-      return;
-    }
-    const lines = [
-      notificationSummary.unreadMessages > 0 ? `${t('unreadMessages')}: ${notificationSummary.unreadMessages}` : null,
-      notificationSummary.receivedOffers > 0 ? `${t('receivedOffers')}: ${notificationSummary.receivedOffers}` : null,
-      notificationSummary.offerUpdates > 0 ? `${t('offerUpdates')}: ${notificationSummary.offerUpdates}` : null,
-    ].filter(Boolean).join('\n');
-    Alert.alert(t('notifications'), lines);
-  }, [notificationCount, notificationSummary, t]);
+    setNotificationPanelVisible(true);
+  }, []);
 
   useEffect(() => {
     secureGetItem('leepool_display_currency').then((value) => {
@@ -967,6 +959,35 @@ export default function DashboardScreen() {
         )}
 
     </KeyboardWrapper>
+
+      <Modal
+        visible={notificationPanelVisible}
+        animationType="fade"
+        transparent
+        onRequestClose={() => setNotificationPanelVisible(false)}>
+        <View className="flex-1 items-center justify-center px-6" style={{ backgroundColor: 'rgba(0,0,0,0.72)' }}>
+          <View className="w-full rounded-2xl p-5" style={{ maxWidth: 420, backgroundColor: '#131B2B', borderWidth: 1, borderColor: 'rgba(168,85,247,0.55)' }}>
+            <View className="flex-row items-center justify-between mb-4">
+              <Text className="text-[#A855F7] text-base" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>{t('notifications')}</Text>
+              <TouchableOpacity onPress={() => setNotificationPanelVisible(false)} accessibilityLabel={t('close')}>
+                <Ionicons name="close-outline" size={22} color="#8892B0" />
+              </TouchableOpacity>
+            </View>
+            {notificationCount === 0 ? (
+              <Text className="text-[#E2E8F0] text-sm" style={{ fontFamily: 'SpaceGrotesk_400Regular' }}>{t('noNewNotifications')}</Text>
+            ) : (
+              <View className="gap-3">
+                {notificationSummary.unreadMessages > 0 ? <Text className="text-[#E2E8F0] text-sm" style={{ fontFamily: 'SpaceGrotesk_500Medium' }}>{t('unreadMessages')}: {notificationSummary.unreadMessages}</Text> : null}
+                {notificationSummary.receivedOffers > 0 ? <Text className="text-[#E2E8F0] text-sm" style={{ fontFamily: 'SpaceGrotesk_500Medium' }}>{t('receivedOffers')}: {notificationSummary.receivedOffers}</Text> : null}
+                {notificationSummary.offerUpdates > 0 ? <Text className="text-[#E2E8F0] text-sm" style={{ fontFamily: 'SpaceGrotesk_500Medium' }}>{t('offerUpdates')}: {notificationSummary.offerUpdates}</Text> : null}
+              </View>
+            )}
+            <TouchableOpacity onPress={() => setNotificationPanelVisible(false)} className="rounded-xl items-center py-3 mt-5" style={{ backgroundColor: '#A855F7' }}>
+              <Text className="text-white text-sm" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>{t('close')}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
 
       {/* ── Value Chart Modal ── */}
       <Modal
