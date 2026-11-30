@@ -2,7 +2,7 @@
   "expo": {
     "name": "LeePool",
     "slug": "LeePool",
-    "version": "4.3.18",
+    "version": "4.4.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "leepool",
