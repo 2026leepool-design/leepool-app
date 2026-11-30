@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, Alert } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { View, Text, TouchableOpacity, Modal, Alert, Animated, Easing } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,6 +15,22 @@ export function BarcodeScannerModal({ visible, onClose, onScan }: BarcodeScanner
   const [permission, requestPermission] = useCameraPermissions();
   const [scanned, setScanned] = useState(false);
   const processed = useRef(false);
+  const scanLinePosition = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (!visible || !permission?.granted) return;
+    const animation = Animated.loop(
+      Animated.sequence([
+        Animated.timing(scanLinePosition, { toValue: 1, duration: 1800, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+        Animated.timing(scanLinePosition, { toValue: 0, duration: 1800, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
+      ])
+    );
+    animation.start();
+    return () => {
+      animation.stop();
+      scanLinePosition.setValue(0);
+    };
+  }, [permission?.granted, scanLinePosition, visible]);
 
   const handleBarcodeScanned = useCallback(
     ({ data }: { type: string; data: string }) => {
@@ -52,10 +68,29 @@ export function BarcodeScannerModal({ visible, onClose, onScan }: BarcodeScanner
               style={{ flex: 1 }}
               facing="back"
               barcodeScannerSettings={{
-                barcodeTypes: ['qr', 'ean13', 'ean8'],
+                barcodeTypes: ['qr', 'ean13', 'ean8', 'upc_a'],
               }}
               onBarcodeScanned={scanned ? undefined : handleBarcodeScanned}
             />
+            <View
+              pointerEvents="none"
+              className="absolute self-center"
+              style={{ top: '28%', width: '78%', height: 180, borderWidth: 2, borderColor: 'rgba(0,229,255,0.85)', borderRadius: 16 }}>
+              <Animated.View
+                style={{
+                  position: 'absolute',
+                  left: 8,
+                  right: 8,
+                  height: 2,
+                  backgroundColor: '#00E5FF',
+                  transform: [{ translateY: scanLinePosition.interpolate({ inputRange: [0, 1], outputRange: [8, 168] }) }],
+                }} />
+            </View>
+            <Text
+              className="absolute self-center text-white text-xs tracking-widest"
+              style={{ top: '25%', fontFamily: 'SpaceGrotesk_600SemiBold', textShadowColor: '#000', textShadowRadius: 4 }}>
+              CENTRA EL ISBN EN LA FRANJA
+            </Text>
             <View
               className="absolute left-0 right-0 bottom-0 px-4 py-6"
               style={{ backgroundColor: 'rgba(0,0,0,0.75)' }}>
