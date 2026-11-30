@@ -15,6 +15,7 @@ import { KeyboardWrapper } from '@/components/KeyboardWrapper';
 import { BarcodeScannerModal } from '@/components/BarcodeScannerModal';
 import { analyzeBookCover, searchBooksOmni } from '@/utils/api';
 import { registerForPushNotificationsAsync } from '@/utils/notifications';
+import { getActivityNotificationSummary, type ActivityNotificationSummary } from '@/utils/activityNotifications';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -165,15 +166,39 @@ export default function DashboardScreen() {
   const [mempoolMenuOpen, setMempoolMenuOpen] = useState(false);
   const [miningMenuOpen, setMiningMenuOpen] = useState(false);
   const [progressCircle, setProgressCircle] = useState(false);
-  const [notificationCount, setNotificationCount] = useState(0);
+  const [notificationSummary, setNotificationSummary] = useState<ActivityNotificationSummary>({ unreadMessages: 0, receivedOffers: 0, offerUpdates: 0 });
 
   useEffect(() => {
     if (Platform.OS === 'web') return;
     const received = Notifications.addNotificationReceivedListener(() => {
-      setNotificationCount((count) => Math.min(99, count + 1));
+      void getActivityNotificationSummary().then(setNotificationSummary);
     });
     return () => received.remove();
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      void getActivityNotificationSummary().then((summary) => {
+        if (active) setNotificationSummary(summary);
+      });
+      return () => { active = false; };
+    }, [])
+  );
+
+  const notificationCount = notificationSummary.unreadMessages + notificationSummary.receivedOffers + notificationSummary.offerUpdates;
+  const showNotificationSummary = useCallback(() => {
+    if (notificationCount === 0) {
+      Alert.alert(t('notifications'), t('noNewNotifications'));
+      return;
+    }
+    const lines = [
+      notificationSummary.unreadMessages > 0 ? `${t('unreadMessages')}: ${notificationSummary.unreadMessages}` : null,
+      notificationSummary.receivedOffers > 0 ? `${t('receivedOffers')}: ${notificationSummary.receivedOffers}` : null,
+      notificationSummary.offerUpdates > 0 ? `${t('offerUpdates')}: ${notificationSummary.offerUpdates}` : null,
+    ].filter(Boolean).join('\n');
+    Alert.alert(t('notifications'), lines);
+  }, [notificationCount, notificationSummary, t]);
 
   useEffect(() => {
     secureGetItem('leepool_display_currency').then((value) => {
@@ -621,7 +646,7 @@ export default function DashboardScreen() {
           </View>
           <View className="flex-row gap-2 items-center">
             <TouchableOpacity
-              onPress={() => { setNotificationCount(0); router.push('/(tabs)/messages'); }}
+              onPress={showNotificationSummary}
               className="w-9 h-9 rounded-xl items-center justify-center border"
               style={{ backgroundColor: '#131B2B', borderColor: 'rgba(168, 85, 247, 0.35)' }}
               accessibilityLabel={t('notifications')}>
