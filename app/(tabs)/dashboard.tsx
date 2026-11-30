@@ -863,7 +863,7 @@ export default function DashboardScreen() {
             <Ionicons name="cash-outline" size={18} color="#00FF9D" />
           </TouchableOpacity>
           {currencyMenuOpen ? (
-            <View className="flex-row flex-wrap justify-end gap-2 mt-2" style={{ width: 190, marginLeft: -148 }}>
+            <View className="flex-row justify-end gap-2 mt-2" style={{ width: 310, marginLeft: -268 }}>
               {(['USD', 'EUR', 'TRY', 'RUB', 'BTC', 'SATS'] as DisplayCurrency[]).map((currency) => (
                 <TouchableOpacity key={currency} onPress={() => changeCurrency(currency)} className="rounded-lg px-3 py-2" style={{ backgroundColor: displayCurrency === currency ? 'rgba(0,229,255,0.18)' : '#131B2B', borderWidth: 1, borderColor: displayCurrency === currency ? '#00E5FF' : 'rgba(136,146,176,0.2)' }}>
                   <Text className="text-xs" style={{ color: displayCurrency === currency ? '#00E5FF' : '#8892B0', fontFamily: 'SpaceGrotesk_600SemiBold' }}>{currency}</Text>

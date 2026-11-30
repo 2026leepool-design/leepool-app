@@ -9,6 +9,7 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  Linking,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -105,7 +106,7 @@ export default function ProfileScreen() {
   };
 
   const handleChangePassword = async () => {
-    if (!newPassword.trim()) {
+    if (!currentPassword.trim() || !newPassword.trim()) {
       Alert.alert(t('error'), t('fillAllFields'));
       return;
     }
@@ -115,6 +116,13 @@ export default function ProfileScreen() {
     }
     setChangingPassword(true);
     try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user?.email) throw new Error(t('currentPasswordInvalid'));
+      const { error: verificationError } = await supabase.auth.signInWithPassword({
+        email: user.email,
+        password: currentPassword,
+      });
+      if (verificationError) throw new Error(t('currentPasswordInvalid'));
       const { error } = await supabase.auth.updateUser({ password: newPassword });
       if (error) throw error;
       setCurrentPassword('');
@@ -268,10 +276,27 @@ export default function ProfileScreen() {
                 v{Constants.expoConfig?.version ?? '4.0.6'}
               </Text>
             </View>
+            <TouchableOpacity
+              onPress={() => void Linking.openURL('https://github.com/2026leepool-design/leepool-app')}
+              className="flex-row items-center justify-between mt-4 rounded-xl px-3 py-3"
+              style={{ backgroundColor: 'rgba(0,229,255,0.08)', borderWidth: 1, borderColor: 'rgba(0,229,255,0.25)' }}>
+              <Text className="text-[#00E5FF] text-xs" style={{ fontFamily: 'SpaceGrotesk_600SemiBold' }}>
+                {t('viewGithub')}
+              </Text>
+              <Ionicons name="open-outline" size={16} color="#00E5FF" />
+            </TouchableOpacity>
           </SectionCard>
 
           {/* ── Change Password ── */}
           <SectionCard title={t('changePassword')} icon="lock-closed-outline" color="#A855F7">
+            <FieldLabel>{t('currentPassword')}</FieldLabel>
+            <CyberInput
+              value={currentPassword}
+              onChangeText={setCurrentPassword}
+              placeholder={t('currentPasswordPlaceholder')}
+              secureTextEntry
+              accent="#A855F7"
+            />
             <FieldLabel>{t('newPassword')}</FieldLabel>
             <CyberInput
               value={newPassword}

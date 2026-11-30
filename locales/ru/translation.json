@@ -21,6 +21,7 @@
   "reading": "ЧИТАЮ",
   "wishlist": "ЖЕЛАЕМЫЕ",
   "aboutLeePool": "О LeePool",
+  "viewGithub": "Открыть GitHub",
   "currentVersion": "Текущая версия",
   "pagesRead": "прочитано страниц",
   "editBook": "Изменить книгу",
@@ -52,5 +53,8 @@
   "welcome": "Добро пожаловать",
   "notifications": "Уведомления",
   "filterLent": "Одолженные",
-  "filterGifted": "Подаренные"
+  "filterGifted": "Подаренные",
+  "currentPassword": "Текущий пароль",
+  "currentPasswordPlaceholder": "Введите текущий пароль",
+  "currentPasswordInvalid": "Текущий пароль неверен."
 }
