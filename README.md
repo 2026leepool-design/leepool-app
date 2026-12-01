@@ -6,7 +6,7 @@ La aplicación combina seguimiento de lectura, progreso por páginas, biblioteca
 
 ## Última versión
 
-**Versión:** `4.3.18`
+**Versión:** `4.4.0`
 **Estado:** web publicada · APK Android lista para descargar
 **Plataformas:** web y Android
 
@@ -17,9 +17,9 @@ La aplicación combina seguimiento de lectura, progreso por páginas, biblioteca
 | Cloudflare Pages | [Abrir LeePool en Cloudflare](https://leepool-app.pages.dev/dashboard) | Disponible |
 | Netlify | [Abrir LeePool en Netlify](https://myleepool.netlify.app/dashboard) | Disponible |
 | Vercel | [Abrir LeePool en Vercel](https://leepool.vercel.app/dashboard) | Disponible |
-| Android APK | [Descargar LeePool 4.3.18](https://expo.dev/artifacts/eas/bV6rxv2h3ckJRsiKEIA6IjIavBiC6CrfXz9Xw-7eZ4s.apk) · [Ver build en Expo](https://expo.dev/accounts/leepool/projects/LeePool/builds/6998386c-d4b0-4f2c-b461-1baa319f7fcd) | Lista para descargar |
+| Android APK | [Descargar LeePool 4.4.0](https://expo.dev/artifacts/eas/SGdQzjJ8_cwZBFGhVBtlUbxSPV8oCcj_2NZMRrHjocY.apk) · [Ver build en Expo](https://expo.dev/accounts/leepool/projects/LeePool/builds/3bb6be9e-3b88-4fd9-8855-2e0162d39730) | Lista para descargar |
 
-> La versión web actual es la 4.3.18. La APK está disponible para instalación interna en Android.
+> La versión actual es la 4.4.0. La APK está disponible para instalación interna en Android.
 
 ## Funcionalidades principales
 
